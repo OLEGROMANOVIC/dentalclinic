@@ -1,0 +1,3564 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Clinic - Premium Diş Kliniği</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-black: #000000;
+            --color-white: #FFFFFF;
+            --color-gray: #808080;
+            --color-light-gray: #F5F5F5;
+            --color-dark-gray: #2A2A2A;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Cormorant Garamond', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(to bottom, #e8e8e8 0%, #cccccc 25%, #b3b3b3 50%, #cccccc 75%, #e8e8e8 100%);
+            color: var(--color-black);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* CINEMATIC LOADING WITH DOCTOR */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #0a1a1a 0%, #000000 100%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-content {
+            position: relative;
+            text-align: center;
+        }
+
+        .doctor-scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: zoomIn 4s ease-in-out forwards;
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        .doctor-silhouette {
+            position: relative;
+            width: 400px;
+            height: 500px;
+            opacity: 0;
+            animation: fadeInDoctor 1s ease 0.5s forwards, doctorBreath3D 4s ease-in-out 2s infinite;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 20px rgba(26, 77, 77, 0.3));
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        @keyframes fadeInDoctor {
+            to { 
+                opacity: 1;
+                transform: translateZ(0);
+            }
+        }
+
+        @keyframes doctorBreath3D {
+            0%, 100% { 
+                transform: translateY(0) translateZ(0px) rotateX(0deg);
+                filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 20px rgba(26, 77, 77, 0.3));
+            }
+            25% {
+                transform: translateY(-8px) translateZ(20px) rotateX(2deg);
+                filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(26, 77, 77, 0.4));
+            }
+            50% { 
+                transform: translateY(-4px) translateZ(30px) rotateX(0deg) scale(1.02);
+                filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 40px rgba(26, 77, 77, 0.5));
+            }
+            75% {
+                transform: translateY(-8px) translateZ(20px) rotateX(-2deg);
+                filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(26, 77, 77, 0.4));
+            }
+        }
+
+        .doctor-head {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 95px;
+            background: linear-gradient(135deg, #3d3d3d 0%, #2a2a2a 50%, #1a1a1a 100%);
+            border-radius: 45px 45px 40px 40px;
+            animation: headNod3D 5s ease-in-out 3s infinite;
+            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes headNod3D {
+            0%, 90%, 100% { 
+                transform: translateX(-50%) rotateY(0deg) rotateZ(0deg) translateZ(0px);
+            }
+            22% { 
+                transform: translateX(-50%) rotateY(-5deg) rotateZ(-3deg) translateZ(10px);
+            }
+            45% { 
+                transform: translateX(-50%) rotateY(5deg) rotateZ(3deg) translateZ(15px);
+            }
+            67% { 
+                transform: translateX(-50%) rotateY(-3deg) rotateZ(-2deg) translateZ(10px);
+            }
+        }
+
+        .doctor-cap {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(180deg, #1a5555 0%, #134040 100%);
+            border-radius: 50px 50px 0 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .doctor-cap::after {
+            content: '';
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 105px;
+            height: 12px;
+            background: #0f3333;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Stethoscope */
+        .stethoscope {
+            position: absolute;
+            top: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            z-index: 5;
+        }
+
+        .stethoscope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #c0c0c0, #808080);
+            border-radius: 50%;
+            border: 3px solid #606060;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .stethoscope::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(180deg, #808080, #606060);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Name Badge */
+        .name-badge {
+            position: absolute;
+            top: 180px;
+            right: 20px;
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffffff, #e8e8e8);
+            border-radius: 5px;
+            border: 2px solid #2a2a2a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: badgeShine 3s ease-in-out infinite;
+        }
+
+        @keyframes badgeShine {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4); }
+        }
+
+        .name-badge::before {
+            content: 'Dr.';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10px;
+            font-weight: bold;
+            color: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        .doctor-head::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 40px;
+            width: 25px;
+            height: 30px;
+            background: linear-gradient(90deg, #2a2a2a, #1a1a1a);
+            border-radius: 15px 5px 5px 15px;
+        }
+
+        .doctor-head::after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            top: 40px;
+            width: 25px;
+            height: 30px;
+            background: linear-gradient(270deg, #2a2a2a, #1a1a1a);
+            border-radius: 5px 15px 15px 5px;
+        }
+
+        .doctor-eyes {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 25px;
+        }
+
+        .eye {
+            width: 8px;
+            height: 8px;
+            background: rgba(74, 154, 154, 0.8);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(74, 154, 154, 0.6);
+            animation: eyeBlink3D 4s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes eyeBlink3D {
+            0%, 48%, 52%, 100% { 
+                transform: scaleY(1) translateZ(5px);
+                opacity: 1;
+                box-shadow: 0 0 15px rgba(74, 154, 154, 0.8);
+            }
+            50% { 
+                transform: scaleY(0.1) translateZ(2px);
+                opacity: 0.5;
+                box-shadow: 0 0 5px rgba(74, 154, 154, 0.3);
+            }
+        }
+
+        .doctor-cap {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(180deg, #1a5555 0%, #134040 100%);
+            border-radius: 50px 50px 0 0;
+        }
+
+        .doctor-cap::after {
+            content: '';
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 105px;
+            height: 12px;
+            background: #0f3333;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .surgical-mask {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 35px;
+            background: linear-gradient(180deg, #4a9a9a 0%, #3a7a7a 100%);
+            border-radius: 8px;
+        }
+
+        .mask-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.2);
+            top: 50%;
+        }
+
+        .doctor-back {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 280px;
+            background: linear-gradient(180deg, #2d4a4a 0%, #1a3333 50%, #0d1a1a 100%);
+            border-radius: 80px 80px 0 0;
+            transform-style: preserve-3d;
+            animation: bodyBreathe3D 4s ease-in-out 2s infinite;
+        }
+
+        @keyframes bodyBreathe3D {
+            0%, 100% { 
+                transform: translateX(-50%) scaleY(1) translateZ(0px);
+            }
+            50% { 
+                transform: translateX(-50%) scaleY(1.03) translateZ(15px);
+            }
+        }
+
+        .shoulder {
+            position: absolute;
+            top: 145px;
+            width: 85px;
+            height: 120px;
+            background: linear-gradient(135deg, #2d4a4a 0%, #1a3333 100%);
+            border-radius: 42px 42px 30px 30px;
+            transform-style: preserve-3d;
+        }
+
+        .shoulder.left { 
+            left: 5px;
+            animation: shoulderLeftMove3D 4s ease-in-out 2.5s infinite;
+        }
+
+        .shoulder.right { 
+            right: 5px;
+            animation: shoulderRightMove3D 4s ease-in-out 2.5s infinite;
+        }
+
+        @keyframes shoulderLeftMove3D {
+            0%, 100% { 
+                transform: translateZ(0px) rotateZ(0deg);
+            }
+            50% { 
+                transform: translateZ(10px) rotateZ(-2deg);
+            }
+        }
+
+        @keyframes shoulderRightMove3D {
+            0%, 100% { 
+                transform: translateZ(0px) rotateZ(0deg);
+            }
+            50% { 
+                transform: translateZ(10px) rotateZ(2deg);
+            }
+        }
+
+        .doctor-arm {
+            position: absolute;
+            width: 50px;
+            height: 140px;
+            background: linear-gradient(180deg, #2d4a4a 0%, #1a3333 60%, #0d1a1a 100%);
+            border-radius: 25px;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+        }
+
+        .doctor-arm.left {
+            top: 160px;
+            left: 15px;
+            animation: reachLeft3D 2s ease-in-out 1s infinite;
+        }
+
+        .doctor-arm.right {
+            top: 160px;
+            right: 15px;
+            animation: reachRight3D 2s ease-in-out 1.5s infinite;
+        }
+
+        @keyframes reachLeft3D {
+            0%, 100% { 
+                transform: rotate(-25deg) translateZ(0px);
+            }
+            50% { 
+                transform: rotate(-45deg) translateY(-15px) translateZ(25px) rotateY(-10deg);
+            }
+        }
+
+        @keyframes reachRight3D {
+            0%, 100% { 
+                transform: rotate(25deg) translateZ(0px);
+            }
+            50% { 
+                transform: rotate(45deg) translateY(-15px) translateZ(25px) rotateY(10deg);
+            }
+        }
+
+        .glove {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 42px;
+            height: 48px;
+            background: linear-gradient(180deg, #4a9a9a 0%, #3a7a7a 100%);
+            border-radius: 21px 21px 24px 24px;
+            transform-style: preserve-3d;
+            animation: gloveFloat3D 2s ease-in-out infinite;
+        }
+
+        @keyframes gloveFloat3D {
+            0%, 100% { 
+                transform: translateX(-50%) translateZ(0px);
+            }
+            50% { 
+                transform: translateX(-50%) translateZ(10px) scale(1.05);
+            }
+        }
+
+        /* Dental Tools in Hands */
+        .dental-tool {
+            position: absolute;
+            bottom: -70px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-15deg);
+            width: 6px;
+            height: 70px;
+            background: linear-gradient(180deg, #d0d0d0, #808080);
+            border-radius: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+        }
+
+        .dental-tool::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #e8e8e8, #a0a0a0);
+            border-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .doctor-arm.left .dental-tool {
+            animation: toolLeftMove3D 2s ease-in-out 1s infinite;
+        }
+
+        .doctor-arm.right .dental-tool {
+            transform: translateX(-50%) rotate(15deg);
+            animation: toolRightMove3D 2s ease-in-out 1.5s infinite;
+        }
+
+        @keyframes toolLeftMove3D {
+            0%, 100% { 
+                transform: translateX(-50%) rotate(-15deg) translateY(0) translateZ(0px);
+            }
+            50% { 
+                transform: translateX(-50%) rotate(-25deg) translateY(-10px) translateZ(20px) rotateY(-5deg);
+            }
+        }
+
+        @keyframes toolRightMove3D {
+            0%, 100% { 
+                transform: translateX(-50%) rotate(15deg) translateY(0) translateZ(0px);
+            }
+            50% { 
+                transform: translateX(-50%) rotate(25deg) translateY(-10px) translateZ(20px) rotateY(5deg);
+            }
+        }
+
+        .dental-tools {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 40px;
+        }
+
+        .tool {
+            width: 8px;
+            height: 80px;
+            background: linear-gradient(180deg, #c0c0c0 0%, #808080 100%);
+            border-radius: 4px;
+            animation: toolGlow 2s ease-in-out infinite;
+        }
+
+        .tool:nth-child(1) { animation-delay: 0s; }
+        .tool:nth-child(2) { animation-delay: 0.3s; }
+        .tool:nth-child(3) { animation-delay: 0.6s; }
+        .tool:nth-child(4) { animation-delay: 0.9s; }
+
+        @keyframes toolGlow {
+            0%, 100% { opacity: 0.7; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-5px); filter: brightness(1.3); }
+        }
+
+        .ambient-light {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(26, 77, 77, 0.3) 0%, transparent 50%);
+            animation: ambientPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes ambientPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .loading-logo {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--color-white);
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            opacity: 0;
+            animation: fadeInLogo 1s ease 3.5s forwards;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        @keyframes fadeInLogo {
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        .loading-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.2em;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease 4s forwards;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .loading-bar {
+            width: 350px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 40px auto 0;
+            position: relative;
+            z-index: 10;
+            border-radius: 10px;
+            opacity: 0;
+            animation: fadeIn 0.5s ease 4.5s forwards;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #1a4d4d, #26a69a, #1a4d4d);
+            background-size: 200% 100%;
+            width: 0%;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(38, 166, 154, 0.6);
+            transition: width 0.3s ease;
+            animation: progressShine 2s linear infinite;
+        }
+
+        @keyframes progressShine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* PAGE TRANSITION */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9998;
+            pointer-events: none;
+        }
+
+        .transition-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--color-black);
+            transform: translateY(-100%);
+        }
+
+        .transition-overlay.active {
+            animation: slideDown 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        .transition-overlay.exit {
+            animation: slideUp 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(100%); }
+        }
+
+        .transition-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: var(--color-white);
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            opacity: 0;
+            z-index: 9999;
+        }
+
+        .transition-logo.show {
+            animation: logoReveal 0.6s ease 0.2s forwards;
+        }
+
+        @keyframes logoReveal {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .transition-particles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .particle.active {
+            animation: particleExplode 0.8s ease-out forwards;
+        }
+
+        @keyframes particleExplode {
+            0% { opacity: 1; transform: translate(0, 0) scale(0); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1); }
+        }
+
+        /* SCROLL PROGRESS */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--color-black);
+            z-index: 9999;
+        }
+
+        /* GLASSMORPHISM NAV */
+        nav {
+            position: fixed;
+            top: -100px;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            animation: navSlideDown 1s ease 0.5s forwards;
+        }
+
+        @keyframes navSlideDown {
+            to { top: 0; }
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.1) 40%, 
+                rgba(255, 255, 255, 0.3) 50%, 
+                rgba(255, 255, 255, 0.1) 60%, 
+                transparent 100%);
+            animation: navShimmerLoop 3s linear infinite;
+            pointer-events: none;
+            transform: skewX(-20deg);
+        }
+
+        @keyframes navShimmerLoop {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+
+        /* EPIC WAVE ANIMATION */
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(255, 255, 255, 0.2) 15%,
+                rgba(255, 255, 255, 0.5) 30%,
+                rgba(255, 255, 255, 0.8) 45%,
+                rgba(255, 255, 255, 0.5) 60%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 90%);
+            animation: navWave 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes navWave {
+            0% { transform: translateX(-50%) scaleX(0.5); opacity: 0; }
+            50% { transform: translateX(-25%) scaleX(1); opacity: 1; }
+            100% { transform: translateX(0%) scaleX(0.5); opacity: 0; }
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.3));
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo:hover {
+            filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.5));
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 45px;
+            list-style: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-links a {
+            font-size: 1.15rem;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #ffffff, #e8e8e8);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.5);
+            text-shadow: none;
+        }
+
+        /* PARALLAX HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+            transition: opacity 0.1s ease-out;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 900px;
+            padding: 0 30px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid rgba(255, 255, 255, 0.75);
+            animation: typewriter 3s steps(30) 1s forwards, blink 0.75s step-end infinite;
+            width: 0;
+        }
+
+        @keyframes typewriter {
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .hero-content h1.typed {
+            border-right: none;
+            width: 100%;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: fadeInSubtitle 1s ease 4.5s forwards;
+        }
+
+        @keyframes fadeInSubtitle {
+            to { opacity: 1; }
+        }
+
+        .hero-content p span {
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInWord 0.5s ease forwards;
+        }
+
+        @keyframes fadeInWord {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 50%, #ffffff 100%);
+            background-size: 200% auto;
+            color: var(--color-black);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: 2px solid var(--color-white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3), 0 0 40px rgba(255, 255, 255, 0.1);
+            animation: subtleVibrate 3s ease-in-out infinite;
+        }
+
+        @keyframes subtleVibrate {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.8) 50%, transparent 70%);
+            transform: rotate(45deg);
+            animation: buttonShine 3s ease-in-out infinite;
+        }
+
+        @keyframes buttonShine {
+            0% { left: -50%; }
+            50%, 100% { left: 150%; }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.5), 0 0 60px rgba(255, 255, 255, 0.2);
+            background-position: right center;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 120px 60px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #000000 0%, #2a2a2a 50%, #000000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            filter: drop-shadow(0 2px 15px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.4));
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        /* 3D Extrude Effect */
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 50%, #1a1a1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(-1px) translateY(1px) translateX(1px);
+            filter: blur(0.5px);
+            opacity: 0.6;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #000000, transparent);
+            margin: 30px auto 0;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 0 0 25px rgba(255, 255, 255, 0.3);
+            position: relative;
+            transform: translateZ(10px);
+        }
+
+        /* ABOUT */
+        #about {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 20%, #333333 40%, #4d4d4d 50%, #333333 60%, #1a1a1a 80%, #000000 100%);
+            position: relative;
+            color: var(--color-white);
+            background-attachment: fixed;
+            background-size: 100% 120%;
+        }
+
+        #about .section-title {
+            color: var(--color-white);
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #about .section-title::after {
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+        }
+
+        #about::before {
+            content: '🦷';
+            position: absolute;
+            top: 50px;
+            left: 5%;
+            font-size: 200px;
+            opacity: 0.05;
+            transform: rotate(-25deg);
+            pointer-events: none;
+        }
+
+        #about::after {
+            content: '🦷';
+            position: absolute;
+            bottom: 50px;
+            right: 5%;
+            font-size: 200px;
+            opacity: 0.05;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text h3 {
+            color: var(--color-white);
+        }
+
+        .about-text p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .about-text h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: floatImage 6s ease-in-out infinite;
+            position: relative;
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 0 20px rgba(255, 255, 255, 0.2),
+                0 0 40px rgba(255, 255, 255, 0.1),
+                inset 0 0 30px rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.6s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.08);
+        }
+
+        /* QUOTE */
+        .quote-section {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%, #0a0a0a 100%);
+            padding: 100px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: -80px;
+            left: 10%;
+            font-size: 400px;
+            font-family: var(--font-display);
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+
+        .quote-section::after {
+            content: '🦷';
+            position: absolute;
+            bottom: -50px;
+            right: 10%;
+            font-size: 200px;
+            opacity: 0.02;
+            transform: rotate(20deg);
+            pointer-events: none;
+        }
+
+        .quote-text {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--color-white);
+            font-style: italic;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .quote-author {
+            text-align: center;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SERVICES */
+        #services {
+            background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 20%, #cccccc 40%, #b3b3b3 50%, #cccccc 60%, #e8e8e8 80%, #ffffff 100%);
+            position: relative;
+            background-attachment: fixed;
+            background-size: 100% 120%;
+        }
+
+        #services::before {
+            content: '🦷';
+            position: absolute;
+            top: 80px;
+            left: 3%;
+            font-size: 220px;
+            opacity: 0.03;
+            transform: rotate(25deg);
+            pointer-events: none;
+        }
+
+        #services::after {
+            content: '🦷';
+            position: absolute;
+            bottom: 80px;
+            right: 3%;
+            font-size: 220px;
+            opacity: 0.03;
+            transform: rotate(-25deg);
+            pointer-events: none;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            background: transparent;
+            padding: 0;
+            text-align: center;
+            border: none;
+            border-radius: 20px;
+            position: relative;
+            perspective: 1000px;
+            height: 420px;
+            cursor: pointer;
+        }
+
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .service-card:hover .service-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .service-card-front,
+        .service-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            padding: 50px 40px;
+        }
+
+        .service-card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%);
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+
+        .service-card:hover .service-card-front {
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card-back {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: #ffffff;
+            transform: rotateY(180deg);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Front Side */
+        .service-card-front::before {
+            content: '🦷';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            font-size: 120px;
+            opacity: 0.03;
+            transform: rotate(-15deg);
+            transition: all 0.5s ease;
+        }
+
+        .service-card:hover .service-card-front::before {
+            opacity: 0.08;
+            transform: rotate(-20deg) scale(1.1);
+        }
+
+        .service-card-front::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #2a2a2a, transparent);
+            transition: all 0.5s ease;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-card:hover .service-card-front::after {
+            width: 100%;
+        }
+
+        .service-number {
+            font-size: 5rem;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.03);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: var(--font-display);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card-front h3 {
+            color: var(--color-black);
+        }
+
+        .service-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card-front p {
+            color: #555;
+        }
+
+        .flip-hint {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            color: rgba(0, 0, 0, 0.3);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            animation: hintPulse 2s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .flip-hint::before {
+            content: '↻';
+            font-size: 1.2rem;
+        }
+
+        /* Back Side */
+        .service-card-back h3 {
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+
+        .service-card-back p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+            text-align: left;
+            width: 100%;
+        }
+
+        .service-features li {
+            padding: 10px 0;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: #26a69a;
+            font-weight: bold;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .service-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #26a69a;
+            margin-top: 25px;
+            font-family: var(--font-display);
+            text-shadow: 0 2px 10px rgba(38, 166, 154, 0.5);
+        }
+
+        /* STATS */
+        .stats-section {
+            padding: 100px 60px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 25%, #404040 50%, #2d2d2d 75%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '🦷';
+            position: absolute;
+            top: -50px;
+            left: 10%;
+            font-size: 250px;
+            opacity: 0.03;
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+
+        .stats-section::after {
+            content: '🦷';
+            position: absolute;
+            bottom: -50px;
+            right: 10%;
+            font-size: 250px;
+            opacity: 0.03;
+            transform: rotate(-30deg);
+            pointer-events: none;
+        }
+
+        .stats-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.3));
+        }
+
+        .stat-number.counting {
+            animation: numberPulse 0.5s ease;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* GALLERY */
+        #gallery {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 20%, #404040 40%, #595959 50%, #404040 60%, #2d2d2d 80%, #1a1a1a 100%);
+            position: relative;
+            background-attachment: fixed;
+            background-size: 100% 120%;
+        }
+
+        #gallery .section-title {
+            color: var(--color-white);
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #gallery .section-title::after {
+            background: linear-gradient(90deg, transparent, #ffffff, transparent);
+        }
+
+        #gallery::before {
+            content: '🦷';
+            position: absolute;
+            top: 100px;
+            right: 8%;
+            font-size: 180px;
+            opacity: 0.05;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        #gallery::after {
+            content: '🦷';
+            position: absolute;
+            bottom: 100px;
+            left: 8%;
+            font-size: 180px;
+            opacity: 0.05;
+            transform: rotate(20deg);
+            pointer-events: none;
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            animation: floatImage 6s ease-in-out infinite;
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                0 0 20px rgba(255, 255, 255, 0.2),
+                0 0 40px rgba(255, 255, 255, 0.1),
+                inset 0 0 30px rgba(255, 255, 255, 0.05);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                0 0 30px rgba(255, 255, 255, 0.4),
+                0 0 60px rgba(255, 255, 255, 0.2),
+                inset 0 0 40px rgba(255, 255, 255, 0.1),
+                0 20px 50px rgba(0, 0, 0, 0.3);
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        /* 3D Tilt - Applied via JS */
+        .gallery-item.tilting {
+            transition: transform 0.1s ease-out;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0s; }
+        .gallery-item:nth-child(2) { animation-delay: 1s; }
+        .gallery-item:nth-child(3) { animation-delay: 2s; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            border-radius: 15px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 15px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: var(--color-white);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+        }
+
+        /* RESERVATION */
+        #reservation {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%, #000000 100%);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #reservation .section-title {
+            color: var(--color-white);
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            filter: drop-shadow(0 2px 15px rgba(255, 255, 255, 0.8));
+        }
+
+        #reservation .section-title::after {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+        }
+
+        #reservation::before {
+            content: '📅';
+            position: absolute;
+            top: 80px;
+            left: 5%;
+            font-size: 150px;
+            opacity: 0.04;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        #reservation::after {
+            content: '🦷';
+            position: absolute;
+            bottom: 80px;
+            right: 5%;
+            font-size: 180px;
+            opacity: 0.03;
+            transform: rotate(25deg);
+            pointer-events: none;
+        }
+
+        .reservation-form {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--color-white);
+            font-size: 1rem;
+            transition: all 0.4s ease;
+            border-radius: 8px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-color: var(--color-white);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            color: var(--color-black);
+            border: 2px solid var(--color-white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.8) 50%, transparent 70%);
+            transform: rotate(45deg);
+            animation: buttonShine 3s ease-in-out infinite;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+        }
+
+        /* CONTACT */
+        #contact {
+            background: linear-gradient(135deg, #f5f5f5 0%, #d9d9d9 20%, #bfbfbf 40%, #a6a6a6 50%, #bfbfbf 60%, #d9d9d9 80%, #f5f5f5 100%);
+            position: relative;
+            background-attachment: fixed;
+            background-size: 100% 120%;
+        }
+
+        #contact::before {
+            content: '🦷';
+            position: absolute;
+            top: 120px;
+            left: 5%;
+            font-size: 190px;
+            opacity: 0.04;
+            transform: rotate(-20deg);
+            pointer-events: none;
+        }
+
+        #contact::after {
+            content: '📞';
+            position: absolute;
+            bottom: 120px;
+            right: 5%;
+            font-size: 100px;
+            opacity: 0.05;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-item {
+            margin-bottom: 30px;
+        }
+
+        .contact-item h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--color-black);
+            color: var(--color-white);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .map-container {
+            height: 500px;
+            border: 2px solid var(--color-black);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--color-black);
+            color: var(--color-white);
+            padding: 50px 60px;
+            text-align: center;
+        }
+
+        /* FLOATING TOOTH PARTICLES */
+        /* TESTIMONIALS SLIDER */
+        .testimonials-section {
+            padding: 120px 60px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 20%, #cccccc 40%, #b8b8b8 50%, #cccccc 60%, #e0e0e0 80%, #f5f5f5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-section::before {
+            content: '"';
+            position: absolute;
+            top: -50px;
+            left: 5%;
+            font-size: 300px;
+            font-family: var(--font-display);
+            color: rgba(0, 0, 0, 0.03);
+            pointer-events: none;
+        }
+
+        .testimonials-section::after {
+            content: '🦷';
+            position: absolute;
+            bottom: -30px;
+            right: 5%;
+            font-size: 180px;
+            opacity: 0.03;
+            transform: rotate(25deg);
+            pointer-events: none;
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonials-slider {
+            position: relative;
+            overflow: visible;
+            padding: 80px 0;
+            perspective: 2000px;
+            transform-style: preserve-3d;
+        }
+
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            padding: 50px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border: 2px solid rgba(0, 0, 0, 0.05);
+            transform-style: preserve-3d;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 3D Carousel Effect - Applied via JS */
+        .testimonial-card.prev,
+        .testimonial-card.next {
+            transform: scale(0.85) rotateY(25deg) translateZ(-100px);
+            opacity: 0.5;
+            filter: blur(2px);
+        }
+
+        .testimonial-card.prev {
+            transform: scale(0.85) rotateY(-25deg) translateZ(-100px);
+        }
+
+        .testimonial-card.active {
+            transform: scale(1) rotateY(0deg) translateZ(50px);
+            opacity: 1;
+            filter: blur(0px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+        }
+
+        .testimonial-card.far-prev,
+        .testimonial-card.far-next {
+            transform: scale(0.7) rotateY(45deg) translateZ(-200px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .testimonial-card.far-prev {
+            transform: scale(0.7) rotateY(-45deg) translateZ(-200px);
+        }
+
+        .testimonial-card::before {
+            content: '⭐⭐⭐⭐⭐';
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            font-style: italic;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .testimonial-author {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .testimonial-role {
+            text-align: center;
+            font-size: 1rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .slider-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #000000, #2a2a2a);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: white;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #000000;
+            transform: scale(1.3);
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .tooth-particle {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.1;
+            animation: float linear infinite;
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        .tooth-particle.parallax-layer-1 {
+            animation-duration: 20s;
+        }
+
+        .tooth-particle.parallax-layer-2 {
+            animation-duration: 15s;
+            opacity: 0.08;
+        }
+
+        .tooth-particle.parallax-layer-3 {
+            animation-duration: 10s;
+            opacity: 0.06;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            25% {
+                transform: translateY(75vh) rotateX(90deg) rotateY(90deg) rotateZ(45deg);
+            }
+            50% {
+                transform: translateY(50vh) rotateX(180deg) rotateY(180deg) rotateZ(180deg);
+            }
+            75% {
+                transform: translateY(25vh) rotateX(270deg) rotateY(270deg) rotateZ(315deg);
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced 3D for specific particles */
+        .tooth-particle:nth-child(3n) {
+            animation-name: float3DComplex;
+        }
+
+        @keyframes float3DComplex {
+            0% {
+                transform: translateY(100vh) translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.12;
+            }
+            25% {
+                transform: translateY(75vh) translateZ(50px) rotateX(120deg) rotateY(60deg) rotateZ(90deg);
+            }
+            50% {
+                transform: translateY(50vh) translateZ(100px) rotateX(240deg) rotateY(180deg) rotateZ(180deg);
+            }
+            75% {
+                transform: translateY(25vh) translateZ(50px) rotateX(300deg) rotateY(300deg) rotateZ(270deg);
+            }
+            90% {
+                opacity: 0.12;
+            }
+            100% {
+                transform: translateY(-100px) translateZ(0px) rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* SCROLL TO TOP BUTTON */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .scroll-to-top::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .scroll-to-top:hover::before {
+            opacity: 1;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 
+                0 16px 48px rgba(0, 0, 0, 0.25),
+                0 0 40px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%);
+        }
+
+        .scroll-to-top svg {
+            width: 30px;
+            height: 30px;
+            stroke: #000000;
+            stroke-width: 2.5;
+            fill: none;
+            transition: transform 0.3s ease;
+        }
+
+        .scroll-to-top:hover svg {
+            transform: translateY(-3px);
+        }
+
+        .scroll-to-top::after {
+            content: 'Yukarı';
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: var(--font-body);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .scroll-to-top:hover::after {
+            opacity: 1;
+        }
+
+        /* SHARE BUTTONS */
+        .share-buttons {
+            position: fixed;
+            left: 30px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .share-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: shareGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes shareGlow {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        .share-btn:hover {
+            transform: translateX(-5px) scale(1.1);
+            animation: none;
+            box-shadow: 0 8px 40px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .share-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .share-btn.facebook {
+            background: #1877F2;
+        }
+
+        .share-btn.twitter {
+            background: #1DA1F2;
+        }
+
+        .share-btn.instagram {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+
+        .share-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .share-btn::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 70px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: var(--font-body);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .share-btn:hover::after {
+            opacity: 1;
+        }
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .music-control::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .music-control:hover::before {
+            opacity: 1;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 12px 48px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .music-icon {
+            position: relative;
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Music Playing Bars */
+        .music-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            width: 20px;
+            height: 20px;
+            gap: 3px;
+        }
+
+        .bar {
+            width: 3px;
+            background: linear-gradient(to top, #ffffff, #cccccc);
+            border-radius: 2px;
+            animation: musicBar 0.8s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { height: 40%; animation-delay: 0s; }
+        .bar:nth-child(2) { height: 70%; animation-delay: 0.2s; }
+        .bar:nth-child(3) { height: 50%; animation-delay: 0.4s; }
+        .bar:nth-child(4) { height: 80%; animation-delay: 0.6s; }
+
+        @keyframes musicBar {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+
+        /* Muted Icon */
+        .muted-icon {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .music-control.playing {
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.6),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+            50% { 
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.6),
+                    0 0 30px rgba(255, 255, 255, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Tooltip */
+        .music-control::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: var(--font-body);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .music-control:hover::after {
+            opacity: 1;
+        }
+
+        /* SCROLL ANIMATIONS */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-from-left { 
+            transform: translateX(-120px) rotate(-5deg); 
+        }
+        
+        .animate-from-right { 
+            transform: translateX(120px) rotate(5deg); 
+        }
+        
+        .animate-from-bottom { 
+            transform: translateY(80px) scale(0.95); 
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateX(0) translateY(0) rotate(0) scale(1);
+        }
+
+        /* Staggered delays for multiple items */
+        .service-card.animate-on-scroll:nth-child(1) { transition-delay: 0s; }
+        .service-card.animate-on-scroll:nth-child(2) { transition-delay: 0.15s; }
+        .service-card.animate-on-scroll:nth-child(3) { transition-delay: 0.3s; }
+        .service-card.animate-on-scroll:nth-child(4) { transition-delay: 0.45s; }
+        .service-card.animate-on-scroll:nth-child(5) { transition-delay: 0.6s; }
+        .service-card.animate-on-scroll:nth-child(6) { transition-delay: 0.75s; }
+
+        .gallery-item.animate-on-scroll:nth-child(1) { transition-delay: 0s; }
+        .gallery-item.animate-on-scroll:nth-child(2) { transition-delay: 0.2s; }
+        .gallery-item.animate-on-scroll:nth-child(3) { transition-delay: 0.4s; }
+        .gallery-item.animate-on-scroll:nth-child(4) { transition-delay: 0.6s; }
+        .gallery-item.animate-on-scroll:nth-child(5) { transition-delay: 0.8s; }
+        .gallery-item.animate-on-scroll:nth-child(6) { transition-delay: 1s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 20px 30px; }
+            .nav-links { display: none; }
+            .hero-content h1 { 
+                font-size: 2.2rem;
+                white-space: normal;
+                width: auto;
+                border: none;
+                animation: none;
+            }
+            .section-title { font-size: 2.5rem; }
+            .about-content, .contact-container { grid-template-columns: 1fr; }
+            .services-grid, .gallery-grid { grid-template-columns: 1fr; }
+            .stats-container { grid-template-columns: 1fr; }
+            
+            .share-buttons {
+                left: 15px;
+                bottom: 15px;
+                flex-direction: row;
+            }
+            
+            .share-btn {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .scroll-to-top {
+                bottom: 15px;
+                right: 15px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .music-control {
+                bottom: 80px;
+                right: 15px;
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="dentalmusic.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Tooth Particles -->
+    <div class="floating-particles" id="floatingParticles"></div>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen">
+        <div class="ambient-light"></div>
+        <div class="ambient-light"></div>
+        
+        <div class="doctor-scene">
+            <div class="dental-tools">
+                <div class="tool"></div>
+                <div class="tool"></div>
+                <div class="tool"></div>
+                <div class="tool"></div>
+            </div>
+            
+            <div class="doctor-silhouette">
+                <div class="doctor-head">
+                    <div class="doctor-cap"></div>
+                    <div class="doctor-eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                    <div class="surgical-mask">
+                        <div class="mask-line"></div>
+                    </div>
+                </div>
+                
+                <div class="shoulder left"></div>
+                <div class="shoulder right"></div>
+                <div class="doctor-back"></div>
+                
+                <div class="stethoscope"></div>
+                <div class="name-badge"></div>
+                
+                <div class="doctor-arm left">
+                    <div class="glove"></div>
+                    <div class="dental-tool"></div>
+                </div>
+                <div class="doctor-arm right">
+                    <div class="glove"></div>
+                    <div class="dental-tool"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="loading-content">
+            <div class="loading-logo">DENTAL CLINIC</div>
+            <div class="loading-subtitle">Gülüşünüze Değer Katıyoruz</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress"></div>
+
+    <!-- PAGE TRANSITION -->
+    <div class="page-transition">
+        <div class="transition-overlay"></div>
+        <div class="transition-logo">DENTAL</div>
+        <div class="transition-particles"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">DENTAL</div>
+        <ul class="nav-links">
+            <li><a href="#home" data-key="nav-home">Ana Sayfa</a></li>
+            <li><a href="#about" data-key="nav-about">Hakkımızda</a></li>
+            <li><a href="#services" data-key="nav-services">Hizmetler</a></li>
+            <li><a href="#gallery" data-key="nav-gallery">Galeri</a></li>
+            <li><a href="#reservation" data-key="nav-reservation">Randevu</a></li>
+            <li><a href="#contact" data-key="nav-contact">İletişim</a></li>
+        </ul>
+        <div class="language-switcher">
+            <button class="lang-btn active" data-lang="tr">TR</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <video class="video-background" autoplay muted loop playsinline>
+            <source src="dentalvideo.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-key="hero-title">Alanya'da Diş Hekiminiz</h1>
+            <p data-key="hero-subtitle" id="heroSubtitle">Modern teknoloji ve uzman kadromuzla size en iyi diş sağlığı hizmetini sunuyoruz</p>
+            <a href="#reservation" class="cta-button" data-key="hero-cta">Randevu Alın</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2 class="section-title animate-on-scroll animate-from-bottom" data-key="about-title">Hakkımızda</h2>
+        <div class="about-content">
+            <div class="about-text animate-on-scroll animate-from-left">
+                <h3 data-key="about-heading">Profesyonel Diş Sağlığı</h3>
+                <p data-key="about-text1">Kliniğimiz, modern diş hekimliği teknolojilerini en üst düzeyde kullanarak hastalarımıza kaliteli ve güvenilir hizmet sunmaktadır.</p>
+                <p data-key="about-text2">Steril ve hijyenik ortamımız, son teknoloji ekipmanlarımız ve hasta memnuniyetini ön planda tutan yaklaşımımızla sizlere en iyi hizmeti sunmayı hedefliyoruz.</p>
+            </div>
+            <div class="about-image animate-on-scroll animate-from-right">
+                <img src="dentistry.jpg" alt="Dental Clinic">
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section">
+        <p class="quote-text" data-key="quote-text">Sağlıklı bir gülüş, yaşamın en değerli süsüdür</p>
+        <p class="quote-author" data-key="quote-author">— Dental Clinic Felsefesi</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <h2 class="section-title animate-on-scroll animate-from-bottom" data-key="services-title">Hizmetlerimiz</h2>
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll animate-from-left">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <span class="service-number">01</span>
+                        <h3 data-key="service1-title">İmplant Tedavisi</h3>
+                        <p data-key="service1-desc">Kayıp dişlerinizi kalıcı olarak yerine koymanın en modern yöntemi.</p>
+                        <span class="flip-hint">Detaylar için kartı çevir</span>
+                    </div>
+                    <div class="service-card-back">
+                        <h3>İmplant Tedavisi</h3>
+                        <p>Kayıp dişleriniz için doğal görünümlü, uzun ömürlü çözüm</p>
+                        <ul class="service-features">
+                            <li>Ömür boyu garanti</li>
+                            <li>Tek seansta uygulanabilir</li>
+                            <li>Doğal diş hissi</li>
+                            <li>3D görüntüleme teknolojisi</li>
+                        </ul>
+                        <div class="service-price">€ 850+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card animate-on-scroll animate-from-bottom">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <span class="service-number">02</span>
+                        <h3 data-key="service2-title">Diş Beyazlatma</h3>
+                        <p data-key="service2-desc">Profesyonel diş beyazlatma işlemleriyle parlak ve beyaz bir gülüşe kavuşun.</p>
+                        <span class="flip-hint">Detaylar için kartı çevir</span>
+                    </div>
+                    <div class="service-card-back">
+                        <h3>Diş Beyazlatma</h3>
+                        <p>Hollywood gülüşüne ulaşmanın en hızlı yolu</p>
+                        <ul class="service-features">
+                            <li>Lazer beyazlatma teknolojisi</li>
+                            <li>8 tona kadar beyazlatma</li>
+                            <li>Ağrısız prosedür</li>
+                            <li>Hızlı sonuç (1 saat)</li>
+                        </ul>
+                        <div class="service-price">€ 350</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card animate-on-scroll animate-from-right">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <span class="service-number">03</span>
+                        <h3 data-key="service3-title">Kanal Tedavisi</h3>
+                        <p data-key="service3-desc">Modern teknikler ve ağrısız uygulamalarla kök kanal tedavisi.</p>
+                        <span class="flip-hint">Detaylar için kartı çevir</span>
+                    </div>
+                    <div class="service-card-back">
+                        <h3>Kanal Tedavisi</h3>
+                        <p>Ağrısız ve etkili kök kanal tedavisi</p>
+                        <ul class="service-features">
+                            <li>Mikroskop kullanılır</li>
+                            <li>Ağrısız tedavi garantisi</li>
+                            <li>Tek seansta tamamlanabilir</li>
+                            <li>%98 başarı oranı</li>
+                        </ul>
+                        <div class="service-price">€ 250+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card animate-on-scroll animate-from-left">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <span class="service-number">04</span>
+                        <h3 data-key="service4-title">Ortodonti</h3>
+                        <p data-key="service4-desc">Diş ve çene yapınızı düzeltmek için modern ortodontik tedaviler.</p>
+                        <span class="flip-hint">Detaylar için kartı çevir</span>
+                    </div>
+                    <div class="service-card-back">
+                        <h3>Ortodonti</h3>
+                        <p>Mükemmel gülüş için diş düzeltme tedavisi</p>
+                        <ul class="service-features">
+                            <li>Şeffaf plak seçeneği</li>
+                            <li>Hızlı ortodonti (6-12 ay)</li>
+                            <li>Dijital planlama</li>
+                            <li>Estetik braketler</li>
+                        </ul>
+                        <div class="service-price">€ 1,500+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card animate-on-scroll animate-from-bottom">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <span class="service-number">05</span>
+                        <h3 data-key="service5-title">Estetik Diş Hekimliği</h3>
+                        <p data-key="service5-desc">Gülüşünüzü güzelleştiren estetik uygulamalar.</p>
+                        <span class="flip-hint">Detaylar için kartı çevir</span>
+                    </div>
+                    <div class="service-card-back">
+                        <h3>Estetik Diş Hekimliği</h3>
+                        <p>Gülümsemenizi mükemmel hale getirin</p>
+                        <ul class="service-features">
+                            <li>Porselen laminalar</li>
+                            <li>Gülüş tasarımı</li>
+                            <li>Diş eti estetiği</li>
+                            <li>Dijital gülüş simülasyonu</li>
+                        </ul>
+                        <div class="service-price">€ 400+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card animate-on-scroll animate-from-right">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <span class="service-number">06</span>
+                        <h3 data-key="service6-title">Çocuk Diş Hekimliği</h3>
+                        <p data-key="service6-desc">Çocuklarınızın diş sağlığı için özel yaklaşımlar.</p>
+                        <span class="flip-hint">Detaylar için kartı çevir</span>
+                    </div>
+                    <div class="service-card-back">
+                        <h3>Çocuk Diş Hekimliği</h3>
+                        <p>Çocuklarınız için nazik ve eğlenceli dental bakım</p>
+                        <ul class="service-features">
+                            <li>Oyun odası mevcuttur</li>
+                            <li>Ağrısız uygulamalar</li>
+                            <li>Koruyucu diş hekimliği</li>
+                            <li>Ebeveyn eğitimi</li>
+                        </ul>
+                        <div class="service-price">€ 80+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label" data-key="stat-experience">Yıllık Deneyim</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3500+</div>
+                <div class="stat-label" data-key="stat-patients">Mutlu Hasta</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">96%</div>
+                <div class="stat-label" data-key="stat-success">Başarı Oranı</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <h2 class="section-title" data-text="Hasta Yorumları" data-key="testimonials-title">Hasta Yorumları</h2>
+        <div class="testimonials-container">
+            <div class="testimonials-slider">
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text" data-key="testimonial1-text">
+                            Yıllardır dişlerimle ilgili sorun yaşıyordum. Buradaki tedavi sürecim mükemmeldi. Artık gülümsemekten çekinmiyorum. Tüm ekibe sonsuz teşekkürler!
+                        </div>
+                        <div class="testimonial-author" data-key="testimonial1-name">Ayşe Demir</div>
+                        <div class="testimonial-role" data-key="testimonial1-treatment">İmplant Tedavisi</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text" data-key="testimonial2-text">
+                            Diş beyazlatma işlemi için geldim. Sonuç harika! Profesyonel yaklaşım ve hijyenik ortam. Kesinlikle tavsiye ediyorum.
+                        </div>
+                        <div class="testimonial-author" data-key="testimonial2-name">Mehmet Yılmaz</div>
+                        <div class="testimonial-role" data-key="testimonial2-treatment">Diş Beyazlatma</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text" data-key="testimonial3-text">
+                            Kanal tedavisi hiç ağrısız geçti. Doktorumuz çok ilgili ve açıklayıcıydı. Korkularım tamamen yersizmiş. Harika bir deneyim!
+                        </div>
+                        <div class="testimonial-author" data-key="testimonial3-name">Zeynep Kaya</div>
+                        <div class="testimonial-role" data-key="testimonial3-treatment">Kanal Tedavisi</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text" data-key="testimonial4-text">
+                            Çocuğumun ilk diş muayenesi burada oldu. Çok nazik davrandılar, ortam çocuk dostu. Artık dişçiye gitmekten korkmuyor!
+                        </div>
+                        <div class="testimonial-author" data-key="testimonial4-name">Fatma Özdemir</div>
+                        <div class="testimonial-role" data-key="testimonial4-treatment">Çocuk Diş Hekimliği</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-text" data-key="testimonial5-text">
+                            Ortodonti tedavim burada başladı. Her aşamada bilgilendirildim. Modern cihazlar ve uzman kadro. Çok memnunum!
+                        </div>
+                        <div class="testimonial-author" data-key="testimonial5-name">Ali Çelik</div>
+                        <div class="testimonial-role" data-key="testimonial5-treatment">Ortodonti</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-nav">
+                <div class="slider-btn" id="prevBtn">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </div>
+                <div class="slider-btn" id="nextBtn">
+                    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+            </div>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+        <h2 class="section-title animate-on-scroll animate-from-bottom" data-key="gallery-title">Galeri</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item animate-on-scroll animate-from-left">
+                <img src="dentist.jpg" alt="Treatment">
+                <div class="gallery-overlay">
+                    <span data-key="gallery-treatment">Tedavi</span>
+                </div>
+            </div>
+            <div class="gallery-item animate-on-scroll animate-from-bottom">
+                <img src="dentistry2.jpg" alt="Education">
+                <div class="gallery-overlay">
+                    <span data-key="gallery-education">Eğitim</span>
+                </div>
+            </div>
+            <div class="gallery-item animate-on-scroll animate-from-right">
+                <img src="implant.jpg" alt="Implant">
+                <div class="gallery-overlay">
+                    <span data-key="gallery-implant">İmplant</span>
+                </div>
+            </div>
+            <div class="gallery-item animate-on-scroll animate-from-left">
+                <img src="beforeafter.jpg" alt="Results">
+                <div class="gallery-overlay">
+                    <span data-key="gallery-results">Sonuçlar</span>
+                </div>
+            </div>
+            <div class="gallery-item animate-on-scroll animate-from-right">
+                <img src="rootcanal.jpg" alt="Root Canal">
+                <div class="gallery-overlay">
+                    <span data-key="gallery-rootcanal">Kanal Tedavisi</span>
+                </div>
+            </div>
+            <div class="gallery-item animate-on-scroll animate-from-bottom">
+                <img src="dentist.jpg" alt="Dental">
+                <div class="gallery-overlay">
+                    <span>Dental Care</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVATION -->
+    <section id="reservation">
+        <h2 class="section-title" data-key="reservation-title" data-text="Randevu Alın">Randevu Alın</h2>
+        <form class="reservation-form">
+            <div class="form-group">
+                <label data-key="form-name">Ad Soyad</label>
+                <input type="text" required>
+            </div>
+            <div class="form-group">
+                <label data-key="form-phone">Telefon</label>
+                <input type="tel" required>
+            </div>
+            <div class="form-group">
+                <label data-key="form-email">E-posta</label>
+                <input type="email" required>
+            </div>
+            <div class="form-group">
+                <label data-key="form-service">Hizmet Seçiniz</label>
+                <select required>
+                    <option value="">Seçiniz</option>
+                    <option value="implant">İmplant</option>
+                    <option value="whitening">Beyazlatma</option>
+                    <option value="rootcanal">Kanal</option>
+                    <option value="orthodontics">Ortodonti</option>
+                    <option value="cosmetic">Estetik</option>
+                    <option value="pediatric">Çocuk</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label data-key="form-date">Tarih</label>
+                <input type="date" required>
+            </div>
+            <div class="form-group">
+                <label data-key="form-message">Mesajınız</label>
+                <textarea></textarea>
+            </div>
+            <button type="submit" class="submit-btn" data-key="form-submit">Randevu Al</button>
+        </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2 class="section-title" data-key="contact-title" data-text="İletişim">İletişim</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3 data-key="contact-address">Adres</h3>
+                    <p data-key="contact-address-text">Antalya, Türkiye</p>
+                </div>
+                <div class="contact-item">
+                    <h3 data-key="contact-phone">Telefon</h3>
+                    <p>+90 XXX XXX XX XX</p>
+                </div>
+                <div class="contact-item">
+                    <h3 data-key="contact-email">E-posta</h3>
+                    <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d0b9beb6bf90b4b5bea4b1bcb3bcb9beb9b3feb3bfbd">[email&#160;protected]</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3 data-key="contact-hours">Çalışma Saatleri</h3>
+                    <p data-key="contact-hours-text">Pazartesi - Cumartesi: 09:00 - 19:00<br>Pazar: Kapalı</p>
+                </div>
+                <div class="social-buttons">
+                    <a href="#" class="social-btn">W</a>
+                    <a href="#" class="social-btn">I</a>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d202474.78374024135!2d30.552424999999996!3d36.8969!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c39aaeddadadc1%3A0x9226537da5d27c21!2sAntalya%2C%20Turkey!5e0!3m2!1sen!2s!4v1234567890" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p data-key="footer-text">&copy; 2026 Dental Clinic. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- Music Control Button -->
+    <div class="music-control playing" id="musicControl" data-tooltip="Müziği Kapat">
+        <div class="music-icon" id="musicIcon">
+            <div class="music-bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="share-buttons">
+        <div class="share-btn whatsapp" data-tooltip="WhatsApp'ta Paylaş" onclick="shareWhatsApp()">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </div>
+        <div class="share-btn facebook" data-tooltip="Facebook'ta Paylaş" onclick="shareFacebook()">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
+        <div class="share-btn twitter" data-tooltip="Twitter'da Paylaş" onclick="shareTwitter()">
+            <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </div>
+        <div class="share-btn instagram" data-tooltip="Instagram" onclick="shareInstagram()">
+            <svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const translations = {
+            tr: {
+                'nav-home': 'Ana Sayfa', 'nav-about': 'Hakkımızda', 'nav-services': 'Hizmetler', 'nav-gallery': 'Galeri', 'nav-reservation': 'Randevu', 'nav-contact': 'İletişim',
+                'hero-title': 'Alanya\'da Diş Hekiminiz', 'hero-subtitle': 'Modern teknoloji ve uzman kadromuzla size en iyi diş sağlığı hizmetini sunuyoruz', 'hero-cta': 'Randevu Alın',
+                'about-title': 'Hakkımızda', 'about-heading': 'Profesyonel Diş Sağlığı', 'about-text1': 'Kliniğimiz, modern diş hekimliği teknolojilerini en üst düzeyde kullanarak hastalarımıza kaliteli ve güvenilir hizmet sunmaktadır.', 'about-text2': 'Steril ve hijyenik ortamımız, son teknoloji ekipmanlarımız ve hasta memnuniyetini ön planda tutan yaklaşımımızla sizlere en iyi hizmeti sunmayı hedefliyoruz.',
+                'quote-text': 'Sağlıklı bir gülüş, yaşamın en değerli süsüdür', 'quote-author': '— Dental Clinic Felsefesi',
+                'services-title': 'Hizmetlerimiz',
+                'service1-title': 'İmplant Tedavisi', 'service1-desc': 'Kayıp dişlerinizi kalıcı olarak yerine koymanın en modern yöntemi.',
+                'service2-title': 'Diş Beyazlatma', 'service2-desc': 'Profesyonel diş beyazlatma işlemleriyle parlak ve beyaz bir gülüşe kavuşun.',
+                'service3-title': 'Kanal Tedavisi', 'service3-desc': 'Modern teknikler ve ağrısız uygulamalarla kök kanal tedavisi.',
+                'service4-title': 'Ortodonti', 'service4-desc': 'Diş ve çene yapınızı düzeltmek için modern ortodontik tedaviler.',
+                'service5-title': 'Estetik Diş Hekimliği', 'service5-desc': 'Gülüşünüzü güzelleştiren estetik uygulamalar.',
+                'service6-title': 'Çocuk Diş Hekimliği', 'service6-desc': 'Çocuklarınızın diş sağlığı için özel yaklaşımlar.',
+                testimonials: {
+                title: 'Hasta Yorumları',
+                patient1: {
+                    text: 'Yıllardır dişlerimle ilgili sorun yaşıyordum. Buradaki tedavi sürecim mükemmeldi. Artık gülümsemekten çekinmiyorum. Tüm ekibe sonsuz teşekkürler!',
+                    name: 'Ayşe Demir',
+                    treatment: 'İmplant Tedavisi'
+                },
+                patient2: {
+                    text: 'Diş beyazlatma işlemi için geldim. Sonuç harika! Profesyonel yaklaşım ve hijyenik ortam. Kesinlikle tavsiye ediyorum.',
+                    name: 'Mehmet Yılmaz',
+                    treatment: 'Diş Beyazlatma'
+                },
+                patient3: {
+                    text: 'Kanal tedavisi hiç ağrısız geçti. Doktorumuz çok ilgili ve açıklayıcıydı. Korkularım tamamen yersizmiş. Harika bir deneyim!',
+                    name: 'Zeynep Kaya',
+                    treatment: 'Kanal Tedavisi'
+                },
+                patient4: {
+                    text: 'Çocuğumun ilk diş muayenesi burada oldu. Çok nazik davrandılar, ortam çocuk dostu. Artık dişçiye gitmekten korkmuyor!',
+                    name: 'Fatma Özdemir',
+                    treatment: 'Çocuk Diş Hekimliği'
+                },
+                patient5: {
+                    text: 'Ortodonti tedavim burada başladı. Her aşamada bilgilendirildim. Modern cihazlar ve uzman kadro. Çok memnunum!',
+                    name: 'Ali Çelik',
+                    treatment: 'Ortodonti'
+                }
+            }, 'stat-patients': 'Mutlu Hasta', 'stat-success': 'Başarı Oranı',
+                'gallery-title': 'Galeri', 'gallery-treatment': 'Tedavi', 'gallery-education': 'Eğitim', 'gallery-implant': 'İmplant', 'gallery-results': 'Sonuçlar', 'gallery-rootcanal': 'Kanal Tedavisi',
+                'reservation-title': 'Randevu Alın', 'form-name': 'Ad Soyad', 'form-phone': 'Telefon', 'form-email': 'E-posta', 'form-service': 'Hizmet Seçiniz', 'form-date': 'Tarih', 'form-message': 'Mesajınız', 'form-submit': 'Randevu Al',
+                'contact-title': 'İletişim', 'contact-address': 'Adres', 'contact-address-text': 'Antalya, Türkiye', 'contact-phone': 'Telefon', 'contact-email': 'E-posta', 'contact-hours': 'Çalışma Saatleri', 'contact-hours-text': 'Pazartesi - Cumartesi: 09:00 - 19:00<br>Pazar: Kapalı',
+                'footer-text': '&copy; 2026 Dental Clinic. Tüm hakları saklıdır.'
+            },
+            en: {
+                'nav-home': 'Home', 'nav-about': 'About', 'nav-services': 'Services', 'nav-gallery': 'Gallery', 'nav-reservation': 'Reservation', 'nav-contact': 'Contact',
+                'hero-title': 'Your Dentist in Alanya', 'hero-subtitle': 'We provide the best dental health services with modern technology and expert staff', 'hero-cta': 'Book Appointment',
+                'about-title': 'About Us', 'about-heading': 'Professional Dental Care', 'about-text1': 'Our clinic provides quality and reliable service using modern dentistry technologies.', 'about-text2': 'We aim to provide you with the best service with our sterile environment.',
+                'quote-text': 'A healthy smile is life\'s most precious ornament', 'quote-author': '— Dental Clinic Philosophy',
+                'services-title': 'Our Services',
+                'service1-title': 'Implant Treatment', 'service1-desc': 'The most modern method of permanently replacing your missing teeth.',
+                'service2-title': 'Teeth Whitening', 'service2-desc': 'Achieve a bright and white smile with professional teeth whitening.',
+                'service3-title': 'Root Canal Treatment', 'service3-desc': 'Root canal treatment with modern techniques.',
+                'service4-title': 'Orthodontics', 'service4-desc': 'Modern orthodontic treatments to correct your teeth.',
+                'service5-title': 'Cosmetic Dentistry', 'service5-desc': 'Aesthetic applications that beautify your smile.',
+                'service6-title': 'Pediatric Dentistry', 'service6-desc': 'Special approaches for your children\'s dental health.',
+                'stat-experience': 'Years Experience', 'stat-patients': 'Happy Patients', 'stat-success': 'Success Rate',
+                'testimonials-title': 'Patient Reviews',
+                'testimonial1-text': 'I had dental problems for years. My treatment process here was perfect. I no longer hesitate to smile. Endless thanks to the entire team!',
+                'testimonial1-name': 'Ayşe Demir', 'testimonial1-treatment': 'Implant Treatment',
+                'testimonial2-text': 'I came for teeth whitening. The result is amazing! Professional approach and hygienic environment. I definitely recommend it.',
+                'testimonial2-name': 'Mehmet Yılmaz', 'testimonial2-treatment': 'Teeth Whitening',
+                'testimonial3-text': 'The root canal treatment was completely painless. Our doctor was very attentive and explanatory. My fears were completely unfounded. Great experience!',
+                'testimonial3-name': 'Zeynep Kaya', 'testimonial3-treatment': 'Root Canal Treatment',
+                'testimonial4-text': "My child's first dental examination was here. They were very kind, the environment is child-friendly. No longer afraid of going to the dentist!",
+                'testimonial4-name': 'Fatma Özdemir', 'testimonial4-treatment': 'Pediatric Dentistry',
+                'testimonial5-text': 'My orthodontic treatment started here. I was informed at every stage. Modern equipment and expert staff. Very satisfied!',
+                'testimonial5-name': 'Ali Çelik', 'testimonial5-treatment': 'Orthodontics',
+                'gallery-title': 'Gallery', 'gallery-treatment': 'Treatment', 'gallery-education': 'Education', 'gallery-implant': 'Implant', 'gallery-results': 'Results', 'gallery-rootcanal': 'Root Canal',
+                'reservation-title': 'Book Appointment', 'form-name': 'Full Name', 'form-phone': 'Phone', 'form-email': 'Email', 'form-service': 'Select Service', 'form-date': 'Date', 'form-message': 'Your Message', 'form-submit': 'Book Now',
+                'contact-title': 'Contact', 'contact-address': 'Address', 'contact-address-text': 'Antalya, Turkey', 'contact-phone': 'Phone', 'contact-email': 'Email', 'contact-hours': 'Working Hours', 'contact-hours-text': 'Monday - Saturday: 09:00 - 19:00<br>Sunday: Closed',
+                'footer-text': '&copy; 2026 Dental Clinic. All rights reserved.'
+            },
+            ru: {
+                'nav-home': 'Главная', 'nav-about': 'О нас', 'nav-services': 'Услуги', 'nav-gallery': 'Галерея', 'nav-reservation': 'Запись', 'nav-contact': 'Контакт',
+                'hero-title': 'Ваш стоматолог в Аланье', 'hero-subtitle': 'Мы предоставляем лучшие стоматологические услуги', 'hero-cta': 'Записаться',
+                'about-title': 'О нас', 'about-heading': 'Профессиональная стоматология', 'about-text1': 'Наша клиника предоставляет качественные услуги.', 'about-text2': 'Мы стремимся предоставить вам лучший сервис.',
+                'quote-text': 'Здоровая улыбка - самое ценное украшение жизни', 'quote-author': '— Философия клиники',
+                'services-title': 'Наши услуги',
+                'service1-title': 'Имплантация', 'service1-desc': 'Самый современный метод замены зубов.',
+                'service2-title': 'Отбеливание зубов', 'service2-desc': 'Получите яркую улыбку.',
+                'service3-title': 'Лечение каналов', 'service3-desc': 'Лечение современными методами.',
+                'service4-title': 'Ортодонтия', 'service4-desc': 'Процедуры для коррекции зубов.',
+                'service5-title': 'Эстетическая стоматология', 'service5-desc': 'Процедуры для красивой улыбки.',
+                'service6-title': 'Детская стоматология', 'service6-desc': 'Подходы для здоровья зубов детей.',
+                'stat-experience': 'Лет опыта', 'stat-patients': 'Пациентов', 'stat-success': 'Успех',
+                'testimonials-title': 'Отзывы пациентов',
+                'testimonial1-text': 'У меня были проблемы с зубами годами. Мой процесс лечения здесь был идеальным. Я больше не стесняюсь улыбаться. Огромное спасибо всей команде!',
+                'testimonial1-name': 'Айше Демир', 'testimonial1-treatment': 'Имплантация',
+                'testimonial2-text': 'Я пришел на отбеливание зубов. Результат потрясающий! Профессиональный подход и гигиеничная среда. Определенно рекомендую.',
+                'testimonial2-name': 'Мехмет Йылмаз', 'testimonial2-treatment': 'Отбеливание зубов',
+                'testimonial3-text': 'Лечение каналов прошло совершенно безболезненно. Наш врач был очень внимателен и все объяснял. Мои страхи были совершенно необоснованными. Отличный опыт!',
+                'testimonial3-name': 'Зейнеп Кая', 'testimonial3-treatment': 'Лечение каналов',
+                'testimonial4-text': 'Первый осмотр зубов моего ребенка был здесь. Они были очень добры, среда дружественная для детей. Больше не боится ходить к стоматологу!',
+                'testimonial4-name': 'Фатма Оздемир', 'testimonial4-treatment': 'Детская стоматология',
+                'testimonial5-text': 'Мое ортодонтическое лечение началось здесь. Я был проинформирован на каждом этапе. Современное оборудование и опытный персонал. Очень доволен!',
+                'testimonial5-name': 'Али Челик', 'testimonial5-treatment': 'Ортодонтия',
+                'gallery-title': 'Галерея', 'gallery-treatment': 'Лечение', 'gallery-education': 'Образование', 'gallery-implant': 'Имплант', 'gallery-results': 'Результаты', 'gallery-rootcanal': 'Корневой канал',
+                'reservation-title': 'Запись на прием', 'form-name': 'ФИО', 'form-phone': 'Телефон', 'form-email': 'Эл. почта', 'form-service': 'Выберите услугу', 'form-date': 'Дата', 'form-message': 'Сообщение', 'form-submit': 'Записаться',
+                'contact-title': 'Контакт', 'contact-address': 'Адрес', 'contact-address-text': 'Анталья, Турция', 'contact-phone': 'Телефон', 'contact-email': 'Эл. почта', 'contact-hours': 'Часы работы', 'contact-hours-text': 'Пн - Сб: 09:00 - 19:00<br>Вс: Закрыто',
+                'footer-text': '&copy; 2026 Dental Clinic. Все права защищены.'
+            }
+        };
+
+        function updateLanguage(lang) {
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    // Use textContent instead of innerHTML to avoid HTML issues
+                    if (el.classList.contains('section-title')) {
+                        el.textContent = translations[lang][key];
+                        update3DTextShadow(el);
+                    } else {
+                        el.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+        }
+
+        // Create 3D text shadow effect dynamically
+        function update3DTextShadow(element) {
+            const text = element.textContent;
+            let shadowText = '';
+            const layers = 3;
+            
+            for (let i = 1; i <= layers; i++) {
+                shadowText += `${i}px ${i}px 0 rgba(26, 26, 26, ${0.6 - (i * 0.15)}), `;
+            }
+            
+            element.style.textShadow = shadowText + '0 0 30px rgba(255, 255, 255, 0.8)';
+        }
+
+        // Initialize 3D shadows on all section titles
+        setTimeout(() => {
+            document.querySelectorAll('.section-title').forEach(element => {
+                update3DTextShadow(element);
+            });
+        }, 100);
+
+        function pageTransition(callback) {
+            const overlay = document.querySelector('.transition-overlay');
+            const logo = document.querySelector('.transition-logo');
+            const particles = document.querySelector('.transition-particles');
+            
+            particles.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const angle = (Math.PI * 2 * i) / 30;
+                const distance = 150 + Math.random() * 200;
+                particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particles.appendChild(particle);
+            }
+            
+            overlay.classList.add('active');
+            logo.classList.add('show');
+            
+            setTimeout(() => {
+                particles.querySelectorAll('.particle').forEach((p, i) => {
+                    setTimeout(() => p.classList.add('active'), i * 15);
+                });
+            }, 200);
+            
+            setTimeout(() => {
+                if (callback) callback();
+            }, 400);
+            
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                overlay.classList.add('exit');
+                logo.classList.remove('show');
+            }, 800);
+            
+            setTimeout(() => {
+                overlay.classList.remove('exit');
+                particles.innerHTML = '';
+            }, 1600);
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                pageTransition(() => updateLanguage(lang));
+            });
+        });
+
+        let progress = 0;
+        const loadingProgress = document.querySelector('.loading-progress');
+        const loadingScreen = document.querySelector('.loading-screen');
+        const bgMusic = document.getElementById('bgMusic');
+        let musicStarted = false;
+
+        // Start music on first scroll
+        const startMusicOnScroll = () => {
+            if (!musicStarted) {
+                bgMusic.volume = 0.3;
+                bgMusic.play().catch(e => console.log('Play prevented'));
+                musicStarted = true;
+                window.removeEventListener('scroll', startMusicOnScroll);
+            }
+        };
+
+        setTimeout(() => {
+            const loadingInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadingInterval);
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        loadingScreen.style.transition = 'opacity 0.8s';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                            // Add scroll listener after loading
+                            window.addEventListener('scroll', startMusicOnScroll);
+                        }, 800);
+                    }, 500);
+                }
+                loadingProgress.style.width = progress + '%';
+            }, 150);
+        }, 4500);
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.querySelector('.scroll-progress').style.width = scrolled + '%';
+
+            // Hero parallax
+            const hero = document.querySelector('.hero');
+            if (hero && winScroll < hero.offsetHeight) {
+                const video = document.querySelector('.video-background');
+                const overlay = document.querySelector('.hero-overlay');
+                if (video) video.style.transform = `scale(1.1) translateY(${winScroll * 0.5}px)`;
+                if (overlay) overlay.style.opacity = 1 - (winScroll / hero.offsetHeight) * 0.5;
+            }
+
+            // Section backgrounds parallax
+            const sections = document.querySelectorAll('#about, #services, #gallery, #contact');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const scrollPercent = (window.innerHeight - rect.top) / window.innerHeight;
+                if (scrollPercent > 0 && scrollPercent < 1) {
+                    const yPos = (scrollPercent - 0.5) * 50;
+                    section.style.backgroundPosition = `center ${yPos}px`;
+                }
+            });
+
+            // Particle parallax
+            const scrolledY = window.pageYOffset;
+            document.querySelectorAll('.tooth-particle').forEach(particle => {
+                const speed = parseFloat(particle.dataset.speed) || 0.3;
+                const yPos = -(scrolledY * speed);
+                const currentTransform = particle.style.transform || '';
+                if (!currentTransform.includes('translateY(100vh)')) {
+                    particle.style.transform = `translateY(${yPos}px)`;
+                }
+            });
+        });
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => scrollObserver.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Trigger page transition for navigation clicks
+                    pageTransition(() => {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    });
+                }
+            });
+        });
+
+        document.querySelector('.reservation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Randevu talebiniz alındı!');
+            e.target.reset();
+        });
+
+        // Music Control
+        const musicControl = document.getElementById('musicControl');
+        const musicIcon = document.getElementById('musicIcon');
+        let isMusicPlaying = true; // Start as true for autoplay
+
+        musicControl.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicControl.classList.remove('playing');
+                musicControl.setAttribute('data-tooltip', 'Müziği Aç');
+                musicIcon.innerHTML = '<div class="muted-icon">🔇</div>';
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play().catch(e => console.log('Play prevented'));
+                musicControl.classList.add('playing');
+                musicControl.setAttribute('data-tooltip', 'Müziği Kapat');
+                musicIcon.innerHTML = `
+                    <div class="music-bars">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                `;
+                isMusicPlaying = true;
+            }
+        });
+
+        // Floating Tooth Particles with Parallax
+        function createToothParticles() {
+            const container = document.getElementById('floatingParticles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'tooth-particle';
+                
+                // Assign parallax layers
+                if (i < 7) particle.classList.add('parallax-layer-1');
+                else if (i < 14) particle.classList.add('parallax-layer-2');
+                else particle.classList.add('parallax-layer-3');
+                
+                particle.textContent = '🦷';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                particle.dataset.speed = Math.random() * 0.5 + 0.2;
+                container.appendChild(particle);
+            }
+        }
+
+        createToothParticles();
+
+        // Parallax effect for particles on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.tooth-particle').forEach(particle => {
+                const speed = parseFloat(particle.dataset.speed);
+                const yPos = -(scrolled * speed);
+                particle.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Hero Subtitle Word-by-Word Animation
+        function animateSubtitle() {
+            const subtitle = document.getElementById('heroSubtitle');
+            if (!subtitle) return;
+            
+            const text = subtitle.textContent;
+            const words = text.split(' ');
+            subtitle.innerHTML = '';
+            
+            words.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.textContent = word + ' ';
+                span.style.animationDelay = `${4.5 + (index * 0.1)}s`;
+                span.style.transform = 'translateY(20px)';
+                subtitle.appendChild(span);
+            });
+        }
+
+        // Stats Counter Animation
+        function animateCounter(element, target, suffix = '') {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + suffix;
+                    clearInterval(timer);
+                    element.classList.remove('counting');
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 30);
+        }
+
+        function startStatsCounter() {
+            const stats = [
+                { element: document.querySelectorAll('.stat-number')[0], target: 30, suffix: '+' },
+                { element: document.querySelectorAll('.stat-number')[1], target: 3500, suffix: '+' },
+                { element: document.querySelectorAll('.stat-number')[2], target: 96, suffix: '%' }
+            ];
+
+            stats.forEach(stat => {
+                if (stat.element) {
+                    stat.element.classList.add('counting');
+                    animateCounter(stat.element, stat.target, stat.suffix);
+                }
+            });
+        }
+
+        // Trigger stats counter when visible
+        let statsAnimated = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsAnimated) {
+                    startStatsCounter();
+                    statsAnimated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // Initialize animations after loading
+        setTimeout(() => {
+            animateSubtitle();
+        }, 100);
+
+        // Scroll to Top Button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Typewriter Effect - Remove cursor after typing
+        setTimeout(() => {
+            const heroTitle = document.querySelector('.hero-content h1');
+            if (heroTitle) {
+                heroTitle.classList.add('typed');
+            }
+        }, 4500);
+
+        // Share Functions
+        function shareWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Alanya\'da Diş Hekimi - Premium Dental Clinic');
+            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+        }
+
+        function shareFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Alanya\'da Diş Hekimi - Premium Dental Clinic');
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank');
+        }
+
+        function shareInstagram() {
+            alert('Instagram web\'den paylaşım desteklemiyor. Lütfen Instagram uygulamasını kullanın.');
+        }
+
+        // Testimonials Slider
+        const track = document.getElementById('testimonialsTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('sliderDots');
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        let currentIndex = 0;
+
+        // 3D Gallery Tilt Effect
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.classList.add('tilting');
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.classList.remove('tilting');
+                this.style.transform = '';
+            });
+
+            item.addEventListener('mousemove', function(e) {
+                if (!this.classList.contains('tilting')) return;
+
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / centerY * -15;
+                const rotateY = (x - centerX) / centerX * 15;
+                
+                this.style.transform = `
+                    translateY(-10px) 
+                    scale(1.03) 
+                    perspective(1000px) 
+                    rotateX(${rotateX}deg) 
+                    rotateY(${rotateY}deg)
+                    translateZ(20px)
+                `;
+            });
+        });
+
+        // 3D Carousel for Testimonials
+        function updateCarousel3D() {
+            testimonials.forEach((card, index) => {
+                card.classList.remove('active', 'prev', 'next', 'far-prev', 'far-next');
+                
+                const diff = index - currentIndex;
+                
+                if (diff === 0) {
+                    card.classList.add('active');
+                } else if (diff === -1 || (diff === testimonials.length - 1)) {
+                    card.classList.add('prev');
+                } else if (diff === 1 || (diff === -(testimonials.length - 1))) {
+                    card.classList.add('next');
+                } else if (diff < -1 || diff === testimonials.length - 2) {
+                    card.classList.add('far-prev');
+                } else {
+                    card.classList.add('far-next');
+                }
+            });
+            
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        // Create dots
+        testimonials.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel3D();
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % testimonials.length;
+            updateCarousel3D();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+            updateCarousel3D();
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Initialize carousel
+        updateCarousel3D();
+
+        // Auto-play slider
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
